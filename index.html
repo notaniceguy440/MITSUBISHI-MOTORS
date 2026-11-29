@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Šolska naloga: znak Mitsubishi z bezierCurveTo in SVG">
+  <title>Mitsubishi Motors – znak z Bezierjevimi krivuljami</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SVG znak (Bezierjeve krivulje "C"), definiran enkrat in uporabljen z <use> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="diamanti" viewBox="0 0 300 260">
+        <!-- zgornji diamant -->
+        <path d="M150,0 C166.7,28.9 183.3,57.7 200,86.6 C183.3,115.5 166.7,144.3 150,173.2 C133.3,144.3 116.7,115.5 100,86.6 C116.7,57.7 133.3,28.9 150,0 Z"/>
+        <!-- levi diamant -->
+        <path d="M150,173.2 C133.3,202.1 116.7,230.9 100,259.8 C66.7,259.8 33.3,259.8 0,259.8 C16.7,230.9 33.3,202.1 50,173.2 C83.3,173.2 116.7,173.2 150,173.2 Z"/>
+        <!-- desni diamant -->
+        <path d="M150,173.2 C183.3,173.2 216.7,173.2 250,173.2 C266.7,202.1 283.3,230.9 300,259.8 C266.7,259.8 233.3,259.8 200,259.8 C183.3,230.9 166.7,202.1 150,173.2 Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== GLAVA ===== -->
+  <header class="glava">
+    <a href="#domov" class="logo" aria-label="Mitsubishi Motors domov">
+      <svg viewBox="0 0 300 260" role="img" aria-label="Mitsubishi logotip"><use href="#diamanti"/></svg>
+      <span>MITSUBISHI<br>MOTORS</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#modeli">Modeli</a></li>
+        <li><a href="#konfigurator">Nakup</a></li>
+        <li><a href="#outlander">Za lastnike</a></li>
+        <li><a href="#noga">O znamki</a></li>
+      </ul>
+    </nav>
+    <div class="glava-desno">
+      <a href="#noga" class="povezava">Poišči prodajalca</a>
+      <a href="#konfigurator" class="gumb-rdec">Testna vožnja</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO DRSNIK (samo CSS) ===== -->
+    <section id="domov" class="drsnik">
+      <input type="radio" name="drsnik" id="s1" checked>
+      <input type="radio" name="drsnik" id="s2">
+      <input type="radio" name="drsnik" id="s3">
+
+      <div class="prosojnica p1">
+        <img src="img/outlander-gore.jpg" alt="Mitsubishi Outlander PHEV v gorah">
+        <div class="napis-hero">
+          <p>Novi Outlander PHEV</p>
+          <h1>Moč, ki te popelje dlje</h1>
+          <a href="#konfigurator" class="gumb-rdec">Odkrij več</a>
+        </div>
+        <label for="s3" class="puscica levo" aria-label="Prejšnja">&#8249;</label>
+        <label for="s2" class="puscica desno" aria-label="Naslednja">&#8250;</label>
+        <div class="napredek"><span>01 / 03</span><i></i></div>
+      </div>
+
+      <div class="prosojnica p2">
+        <img src="img/asx.jpg" alt="Mitsubishi ASX rdeče barve">
+        <div class="napis-hero">
+          <p>Novi ASX</p>
+          <h1>Ustvarjen za mestne pustolovščine</h1>
+          <a href="#modeli" class="gumb-rdec">Odkrij več</a>
+        </div>
+        <label for="s1" class="puscica levo" aria-label="Prejšnja">&#8249;</label>
+        <label for="s3" class="puscica desno" aria-label="Naslednja">&#8250;</label>
+        <div class="napredek"><span>02 / 03</span><i></i></div>
+      </div>
+
+      <div class="prosojnica p3">
+        <img src="img/l200-soncni-zahod.jpg" alt="Mitsubishi L200 ob sončnem zahodu">
+        <div class="napis-hero">
+          <p>Novi L200</p>
+          <h1>Brez meja</h1>
+          <a href="#modeli" class="gumb-rdec">Odkrij več</a>
+        </div>
+        <label for="s2" class="puscica levo" aria-label="Prejšnja">&#8249;</label>
+        <label for="s1" class="puscica desno" aria-label="Naslednja">&#8250;</label>
+        <div class="napredek"><span>03 / 03</span><i></i></div>
+      </div>
+    </section>
+
+    <!-- ===== MODELI ===== -->
+    <section id="modeli" class="modeli-sekcija">
+      <p class="nadnaslov">Drive your Ambition</p>
+      <h2 class="naslov">Modeli</h2>
+      <div class="modeli">
+        <a href="#konfigurator" class="model">
+          <img src="img/grandis.jpg" alt="Grandis">
+          <div><h3>Grandis</h3><p>Hibrid · od 26.990 €</p></div>
+        </a>
+        <a href="#konfigurator" class="model">
+          <img src="img/asx.jpg" alt="ASX">
+          <div><h3>ASX</h3><p>Hibrid · od 23.490 €</p></div>
+        </a>
+        <a href="#konfigurator" class="model">
+          <img src="img/outlander-phev.jpg" alt="Outlander PHEV">
+          <div><h3>Outlander PHEV</h3><p>Priključni hibrid · od 47.990 €</p></div>
+        </a>
+        <a href="#konfigurator" class="model">
+          <img src="img/l200.jpg" alt="L200">
+          <div><h3>L200</h3><p>Pick-up · od 39.990 €</p></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== OUTLANDER ===== -->
+    <section id="outlander" class="outlander">
+      <nav class="podmeni">
+        <strong>Outlander PHEV</strong>
+        <a href="#outlander" class="aktivno">Pregled</a>
+        <a href="#konfigurator">Oblikovanje</a>
+        <a href="#konfigurator">Tehnologija</a>
+        <a href="#konfigurator">Cenik</a>
+      </nav>
+      <h2 class="velik">Outlander PHEV</h2>
+      <p class="uvod">Priključni hibrid s štirikolesnim pogonom S-AWC, do 86 km
+        električnega dosega in sedmimi sedeži. Izberi barvo logotipa na maski.</p>
+    </section>
+
+    <!-- ===== KONFIGURATOR (samo CSS) ===== -->
+    <section id="konfigurator" class="konfig">
+      <nav class="zavihki">
+        <a href="#konfigurator" class="aktivno">Zunanjost</a>
+        <a href="#konfigurator">Notranjost</a>
+        <a href="#konfigurator">Paketi</a>
+        <a href="#konfigurator">Dodatki</a>
+        <a href="#konfigurator">Povzetek</a>
+      </nav>
+
+      <div class="konfig-mreza">
+        <!-- SVG prizor: fotografija + naš logotip iz Bezierjevih krivulj na maski -->
+        <svg class="glavna" viewBox="150 330 1500 1000" role="img" aria-label="Outlander PHEV z logotipom v izbrani barvi">
+          <image href="img/outlander-maska.jpg" width="2048" height="1366"/>
+          <!-- diamanti so narisani točno čez originalni znak (perspektiva fotografije),
+               način mešanja "multiply" ohrani kromirane robove in odseve -->
+          <g class="logo-avto">
+            <!-- zgornji diamant -->
+            <path d="M733,632 C730.3,665.3 727.7,698.7 725,732 C697,749.7 669,767.3 641,785 C643.7,755.7 646.3,726.3 649,697 C677,675.3 705,653.7 733,632 Z"/>
+            <!-- levi diamant -->
+            <path d="M591,757 C608,765.3 625,773.7 642,782 C623.3,805.7 604.7,829.3 586,853 C568.3,842.7 550.7,832.3 533,822 C552.3,800.3 571.7,778.7 591,757 Z"/>
+            <!-- desni diamant -->
+            <path d="M640,787 C664.3,794 688.7,801 713,808 C711,842 709,876 707,910 C682.3,899.7 657.7,889.3 633,879 C635.3,848.3 637.7,817.7 640,787 Z"/>
+          </g>
+        </svg>
+
+        <div class="barve">
+          <div class="naslov-barve">
+            <div>
+              <h2>Barva logotipa</h2>
+              <p class="ime-barve"></p>
+            </div>
+            <!-- znak, narisan z bezierCurveTo – barva je CSS ozadje platna -->
+            <canvas id="znakBarva" width="300" height="260" title="Logotip v izbrani barvi"></canvas>
+          </div>
+
+          <h4>Kovinske</h4>
+          <div class="krogi">
+            <input type="radio" name="barva" id="b0" checked><label for="b0" style="--b:#e9ecef" title="Krom"></label>
+            <input type="radio" name="barva" id="b1"><label for="b1" style="--b:#c9ccd1" title="Sterling Silver"></label>
+            <input type="radio" name="barva" id="b2"><label for="b2" style="--b:#6b6f75" title="Titanium Grey"></label>
+            <input type="radio" name="barva" id="b3"><label for="b3" style="--b:#1d3d73" title="Cosmic Blue"></label>
+            <input type="radio" name="barva" id="b4"><label for="b4" style="--b:#2c2c30" title="Amethyst Black"></label>
+          </div>
+
+          <h4>Perlaste</h4>
+          <div class="krogi">
+            <input type="radio" name="barva" id="b5"><label for="b5" style="--b:#f4f2ec" title="White Diamond"></label>
+            <input type="radio" name="barva" id="b6"><label for="b6" style="--b:#b0001e" title="Red Diamond"></label>
+            <input type="radio" name="barva" id="b7"><label for="b7" style="--b:#e60012" title="Mitsubishi Red"></label>
+          </div>
+
+          <h4>Posebne</h4>
+          <div class="krogi">
+            <input type="radio" name="barva" id="b8"><label for="b8" style="--b:#d4a017" title="Gold"></label>
+            <input type="radio" name="barva" id="b9"><label for="b9" style="--b:#2e6b3f" title="Forest Green"></label>
+            <input type="radio" name="barva" id="b10"><label for="b10" style="--b:#e8641c" title="Sunrise Orange"></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="povzetek">
+        <svg class="ikona" viewBox="0 0 300 260" aria-hidden="true"><use href="#diamanti"/></svg>
+        <div class="model-ime">
+          <strong>Outlander PHEV</strong>
+          <span>2.4 PHEV · S-AWC · 306 KM</span>
+        </div>
+        <p class="cena">že od: <strong>47.990 €</strong></p>
+        <a href="#konfigurator" class="gumb-obroba">Ponudba</a>
+        <a href="#konfigurator" class="gumb-rdec">Povzetek &#8250;</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== NOGA ===== -->
+  <footer id="noga" class="noga">
+    <div class="noga-stolpci">
+      <div class="noga-znamka">
+        <canvas id="platno" width="300" height="260" class="noga-logo">Mitsubishi</canvas>
+        <p>MITSUBISHI<br>MOTORS</p>
+      </div>
+      <div>
+        <h4>Modeli</h4>
+        <a href="#modeli">Grandis</a>
+        <a href="#modeli">ASX</a>
+        <a href="#modeli">Outlander PHEV</a>
+        <a href="#modeli">L200</a>
+      </div>
+      <div>
+        <h4>Nakup</h4>
+        <a href="#konfigurator">Sestavi svoj avto</a>
+        <a href="#konfigurator">Testna vožnja</a>
+        <a href="#noga">Poišči prodajalca</a>
+      </div>
+      <div>
+        <h4>O znamki</h4>
+        <p>Znak treh diamantov izhaja iz družinskega grba Iwasaki in grba klana Tosa.
+          Ime Mitsubishi pomeni »trije diamanti«.</p>
+      </div>
+    </div>
+    <p class="opomba">Šolska naloga – HTML5, Canvas in SVG. Ni uradna stran podjetja Mitsubishi Motors.
+      Fotografije © Mitsubishi Motors, uporabljene samo v izobraževalne namene.</p>
+  </footer>
+
+  <!-- logotip z bezierCurveTo (Canvas API deluje samo v JavaScriptu) -->
+  <script>
+    // Trije diamanti iz Bezierjevih krivulj – točke prebrane v GIMP-u (orodje Poti)
+    function narisiDiamante(ctx) {
+      // zgornji diamant
+      ctx.beginPath();
+      ctx.moveTo(150, 0);
+      ctx.bezierCurveTo(166.7, 28.9, 183.3, 57.7, 200, 86.6);
+      ctx.bezierCurveTo(183.3, 115.5, 166.7, 144.3, 150, 173.2);
+      ctx.bezierCurveTo(133.3, 144.3, 116.7, 115.5, 100, 86.6);
+      ctx.bezierCurveTo(116.7, 57.7, 133.3, 28.9, 150, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      // levi diamant
+      ctx.beginPath();
+      ctx.moveTo(150, 173.2);
+      ctx.bezierCurveTo(133.3, 202.1, 116.7, 230.9, 100, 259.8);
+      ctx.bezierCurveTo(66.7, 259.8, 33.3, 259.8, 0, 259.8);
+      ctx.bezierCurveTo(16.7, 230.9, 33.3, 202.1, 50, 173.2);
+      ctx.bezierCurveTo(83.3, 173.2, 116.7, 173.2, 150, 173.2);
+      ctx.closePath();
+      ctx.fill();
+
+      // desni diamant
+      ctx.beginPath();
+      ctx.moveTo(150, 173.2);
+      ctx.bezierCurveTo(183.3, 173.2, 216.7, 173.2, 250, 173.2);
+      ctx.bezierCurveTo(266.7, 202.1, 283.3, 230.9, 300, 259.8);
+      ctx.bezierCurveTo(266.7, 259.8, 233.3, 259.8, 200, 259.8);
+      ctx.bezierCurveTo(183.3, 230.9, 166.7, 202.1, 150, 173.2);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 1) logotip v nogi – rdeč
+    var noga = document.getElementById("platno").getContext("2d");
+    noga.fillStyle = "#e60012";
+    narisiDiamante(noga);
+
+    // 2) logotip v konfiguratorju – platno pobarvamo temno in diamante "izrežemo",
+    //    skozi luknje se vidi CSS ozadje platna (izbrana barva v style.css)
+    var barva = document.getElementById("znakBarva").getContext("2d");
+    barva.fillStyle = "#111111";
+    barva.fillRect(0, 0, 300, 260);
+    barva.globalCompositeOperation = "destination-out";
+    narisiDiamante(barva);
+  </script>
+</body>
+</html>
